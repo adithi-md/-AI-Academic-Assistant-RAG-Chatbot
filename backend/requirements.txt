@@ -1,3 +1,10 @@
+# Production Build Tools (MUST BE FIRST)
+setuptools>=68.0.0
+wheel>=0.41.0
+
+# Production Server
+gunicorn==21.2.0
+
 # Core Framework
 flask==3.0.0
 flask-cors==4.0.0
@@ -5,31 +12,26 @@ flask-cors==4.0.0
 # PDF Processing
 PyPDF2==3.0.1
 
-# Text Processing & LangChain
-langchain==0.1.0
-langchain-community==0.0.10
-langchain-core==0.1.10
+# Text Processing & LangChain (Updated for compatibility)
+langchain>=0.1.0
+langchain-community>=0.0.10
+langchain-core>=0.1.10
+langchain-text-splitters>=0.0.1
 
-# Ollama Integration
-ollama==0.1.6
+# Ollama Integration (Optional - works in fallback mode without it)
+ollama>=0.1.6
 
 # Embeddings
-sentence-transformers==2.2.2
+sentence-transformers>=2.2.2
 
-# Vector Database
-chromadb==0.4.22
+# Vector Database (Updated for Python 3.14 compatibility)
+chromadb>=0.4.22
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
 
 # Utilities
-numpy==1.24.3
-python-dotenv==1.0.0
+numpy>=1.24.3
+python-dotenv>=1.0.0
 
-# Optional: Alternative LLM Integration (uncomment as needed)
-# openai==1.6.1
-# anthropic==0.8.1
-# transformers==4.36.2
-# torch==2.1.2
-
-# Development
-pytest==7.4.3
-black==23.12.1
-flake8==7.0.0
+# Production Dependencies
+python-multipart>=0.0.6

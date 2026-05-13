@@ -430,10 +430,15 @@ if __name__ == '__main__':
     else:
         print("\n⚠️  System initializing...")
     
-    print(f"\n🌐 Server: http://localhost:5000")
+    # Get port from environment variable (for Render/Heroku deployment)
+    port = int(os.environ.get('PORT', 5000))
+    host = os.environ.get('HOST', '0.0.0.0')
+    
+    print(f"\n🌐 Server: http://{host}:{port}")
     print(f"🎨 Frontend: Open frontend/chat.html or frontend/index.html")
     print(f"📝 Note: Chatbot works even without Ollama!")
+    print(f"🚀 Production Mode: {'Yes' if os.environ.get('PORT') else 'Development'}")
     print("="*70 + "\n")
     
-    # Run with optimized settings
-    app.run(debug=False, host='0.0.0.0', port=5000, threaded=True)
+    # Run with production settings
+    app.run(debug=False, host=host, port=port, threaded=True)
